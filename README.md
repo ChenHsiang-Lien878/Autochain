@@ -2,7 +2,7 @@
 
 ## Contribution note
 
-This project was completed as a 50/50 contribution between both group members.
+This project was completed as a 50/50 contribution between both group members Fan-Bo Kong (n11968991) and Chen-Hsiang Lien (n11967480).
 
 The project development progress was completed locally first. The completed project files were uploaded to GitHub after development was finished.
 
