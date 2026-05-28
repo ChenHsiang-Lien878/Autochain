@@ -1,0 +1,154 @@
+:root {
+  --bg: #071323;
+  --card: #0d2138;
+  --card2: #102c4d;
+  --accent: #08d9ff;
+  --accent2: #2f80ed;
+  --text: #f3f8ff;
+  --muted: #a9bed7;
+  --border: rgba(8, 217, 255, 0.35);
+  --danger: #ff6b6b;
+  --warning: #ffd166;
+  --success: #22c55e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top left, #103e70, transparent 35%), var(--bg);
+  color: var(--text);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 52px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 { margin: 0; font-size: 48px; letter-spacing: 1px; }
+h2 { margin-top: 0; color: var(--accent); }
+h3 { margin-top: 0; }
+main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+section { margin-bottom: 28px; }
+ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+li { margin: 8px 0; }
+
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin: 0 0 8px; font-size: 13px; font-weight: 700; }
+.subtitle { color: var(--muted); margin: 8px 0 0; }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.card, .status-card, .output-card, .permissions-box {
+  background: linear-gradient(180deg, rgba(16, 44, 77, 0.95), rgba(13, 33, 56, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.status-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; }
+.grid { display: grid; gap: 18px; }
+.grid.one { grid-template-columns: 1fr; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.narrow-card { max-width: 720px; }
+.page-title { margin-bottom: 18px; }
+.permissions-box { margin-top: 18px; }
+
+.page-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 28px;
+  background: rgba(7, 19, 35, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+label { display: block; color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  outline: none;
+}
+input:focus { border-color: var(--accent); }
+
+button {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border: none;
+  color: #00111f;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+button.secondary, .nav-btn {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #00111f;
+  border: none;
+}
+
+button.danger {
+  border-color: rgba(255, 107, 107, 0.7);
+  color: #ffd6d6;
+}
+
+button.warning {
+  border-color: rgba(255, 209, 102, 0.75);
+  color: #ffefbf;
+}
+
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(0,0,0,0.25);
+  padding: 18px;
+  border-radius: 14px;
+  min-height: 180px;
+  color: #d9f7ff;
+}
+
+.feedback {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.feedback.info { background: rgba(59, 130, 246, 0.12); color: #bfdbfe; }
+.feedback.success { background: rgba(34, 197, 94, 0.12); color: #bbf7d0; }
+.feedback.error { background: rgba(239, 68, 68, 0.12); color: #fecaca; }
+
+@media (max-width: 850px) {
+  .hero { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  h1 { font-size: 38px; }
+  .grid.two, .status-grid { grid-template-columns: 1fr; }
+  .page-nav { position: static; }
+}

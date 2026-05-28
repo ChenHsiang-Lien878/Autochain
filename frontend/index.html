@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoChain Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">IFB452 Blockchain Technology</p>
+      <h1>AutoChain</h1>
+      <p class="subtitle">Stakeholder-based vehicle history and ownership transfer demo</p>
+    </div>
+    <button id="connectBtn">Connect MetaMask</button>
+  </header>
+
+  <main>
+    <section class="status-card">
+      <div class="status-grid">
+        <div>
+          <h2>Wallet & Contract Status</h2>
+          <p><strong>Connected wallet:</strong> <span id="walletAddress">Not connected</span></p>
+          <p><strong>Network:</strong> <span id="networkName">Unknown</span></p>
+          <div id="actionFeedback" class="feedback info">Ready. Button feedback will appear here.</div>
+        </div>
+        <div>
+          <p class="hint">Paste the three deployed Sepolia contract addresses. These are saved in your browser.</p>
+          <div class="grid one">
+            <label>VehicleToken address
+              <input id="vehicleTokenAddress" placeholder="0x..." />
+            </label>
+            <label>HistoryControl address
+              <input id="historyControlAddress" placeholder="0x..." />
+            </label>
+            <label>OwnershipTransfer address
+              <input id="ownershipTransferAddress" placeholder="0x..." />
+            </label>
+          </div>
+          <button id="saveAddressesBtn">Save contract addresses</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-nav" aria-label="Stakeholder pages">
+      <button class="nav-btn active" data-page="adminPage">Admin Setup</button>
+      <button class="nav-btn" data-page="authorityPage">Authority</button>
+      <button class="nav-btn" data-page="mechanicPage">Mechanic</button>
+      <button class="nav-btn" data-page="insurerPage">Insurer</button>
+      <button class="nav-btn" data-page="sellerPage">Seller</button>
+      <button class="nav-btn" data-page="buyerPage">Buyer</button>
+      <button class="nav-btn" data-page="viewerPage">Viewer</button>
+    </nav>
+
+    <section id="adminPage" class="page active">
+      <div class="page-title">
+        <p class="eyebrow">Page 1</p>
+        <h2>Admin Setup</h2>
+        <p class="hint">Use the deployer/admin wallet. Admin functions are checked on-chain.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>1. Link contracts</h3>
+          <p class="hint">VehicleToken must know which HistoryControl and OwnershipTransfer contracts are trusted.</p>
+          <button id="wireContractsBtn">Set HistoryControl + OwnershipTransfer</button>
+        </div>
+
+        <div class="card">
+          <h3>2. Manage stakeholder roles</h3>
+          <label>Stakeholder wallet address
+            <input id="roleAddress" placeholder="0x stakeholder address" />
+          </label>
+          <div class="button-row">
+            <button id="grantVehicleAuthorityBtn">Grant vehicle authority</button>
+            <button id="revokeVehicleAuthorityBtn" class="secondary warning">Revoke vehicle authority</button>
+            <button id="grantHistoryAuthorityBtn">Grant history authority</button>
+            <button id="revokeHistoryAuthorityBtn" class="secondary warning">Revoke history authority</button>
+            <button id="grantMechanicBtn">Grant mechanic</button>
+            <button id="revokeMechanicBtn" class="secondary warning">Revoke mechanic</button>
+            <button id="grantInsurerBtn">Grant insurer</button>
+            <button id="revokeInsurerBtn" class="secondary warning">Revoke insurer</button>
+            <button id="checkRolesBtn" class="secondary">Check roles</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="permissions-box">
+        <h3>Admin permissions</h3>
+        <ul>
+          <li><strong>VehicleToken admin</strong> can link contracts and grant/revoke vehicle authority.</li>
+          <li><strong>HistoryControl admin</strong> can grant/revoke mechanic, insurer, and history authority roles.</li>
+          <li>These checks are enforced by Solidity modifiers, not only by the frontend.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="authorityPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 2</p>
+        <h2>Government / Transport Authority</h2>
+        <p class="hint">Use the authority wallet. This page is for official registration and inspection actions.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Register vehicle</h3>
+          <p class="hint">Requires VehicleToken vehicle authority.</p>
+          <label>VIN
+            <input id="vin" value="JTDBR32E720032879" />
+          </label>
+          <label>Registration number
+            <input id="rego" value="QLD-123" />
+          </label>
+          <label>Initial owner / seller address
+            <input id="initialOwner" placeholder="0x seller address" />
+          </label>
+          <button id="registerVehicleBtn">Register vehicle</button>
+        </div>
+
+        <div class="card">
+          <h3>Official inspection / mileage</h3>
+          <p class="hint">Inspection requires history authority. Mileage requires mechanic or history authority.</p>
+          <label>Token ID
+            <input id="authorityTokenId" value="1" />
+          </label>
+          <label>Mileage
+            <input id="authorityMileage" value="55200" />
+          </label>
+          <label>Document hash/reference
+            <input id="authorityDocHash" value="QmInspectionHash001" />
+          </label>
+          <label>Description
+            <input id="authorityDescription" value="Roadworthy inspection passed" />
+          </label>
+          <div class="button-row">
+            <button id="authorityAddInspectionBtn">Add inspection record</button>
+            <button id="authorityAddMileageBtn" class="secondary">Add official mileage record</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanicPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 3</p>
+        <h2>Mechanic / Servicing Company</h2>
+        <p class="hint">Use the mechanic wallet. Only approved mechanics can add service records.</p>
+      </div>
+
+      <div class="card narrow-card">
+        <h3>Add service and mileage records</h3>
+        <label>Token ID
+          <input id="mechanicTokenId" value="1" />
+        </label>
+        <label>Mileage
+          <input id="mechanicMileage" value="55000" />
+        </label>
+        <label>Document hash/reference
+          <input id="mechanicDocHash" value="QmServiceReportHash001" />
+        </label>
+        <label>Description
+          <input id="mechanicDescription" value="Regular service completed by authorised mechanic" />
+        </label>
+        <div class="button-row">
+          <button id="addServiceBtn">Add service record</button>
+          <button id="mechanicAddMileageBtn" class="secondary">Add mileage record</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="insurerPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 4</p>
+        <h2>Insurance Company</h2>
+        <p class="hint">Use the insurer wallet. Only approved insurers can add incident or claim records.</p>
+      </div>
+
+      <div class="card narrow-card">
+        <h3>Add accident / insurance claim record</h3>
+        <label>Token ID
+          <input id="insurerTokenId" value="1" />
+        </label>
+        <label>Document hash/reference
+          <input id="insurerDocHash" value="QmClaimHash001" />
+        </label>
+        <label>Description
+          <input id="insurerDescription" value="Minor rear bumper insurance claim recorded" />
+        </label>
+        <button id="addIncidentBtn">Add incident record</button>
+      </div>
+    </section>
+
+    <section id="sellerPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 5</p>
+        <h2>Seller / Current Owner</h2>
+        <p class="hint">Use the seller wallet. Only the current owner can create a transfer request.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Request ownership transfer</h3>
+          <label>Token ID
+            <input id="sellerTransferTokenId" value="1" />
+          </label>
+          <label>Buyer address
+            <input id="buyerAddress" placeholder="0x buyer address" />
+          </label>
+          <label>Price in ETH/test ETH
+            <input id="priceEth" value="0" />
+          </label>
+          <button id="requestTransferBtn">Request transfer</button>
+        </div>
+
+        <div class="card">
+          <h3>Cancel pending transfer</h3>
+          <p class="hint">Only the seller recorded in the transfer request can cancel it.</p>
+          <label>Request ID
+            <input id="sellerRequestId" value="1" />
+          </label>
+          <label>Cancellation reason
+            <input id="sellerCancelReason" value="Seller cancelled the transfer request" />
+          </label>
+          <div class="button-row">
+            <button id="cancelTransferBtn" class="secondary warning">Seller cancel request</button>
+            <button id="sellerViewTransferBtn" class="secondary">View request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buyerPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 6</p>
+        <h2>Buyer</h2>
+        <p class="hint">Use the buyer wallet. Only the buyer named in the transfer request can accept or reject it.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Review before purchase</h3>
+          <label>Token ID
+            <input id="buyerViewTokenId" value="1" />
+          </label>
+          <div class="button-row">
+            <button id="buyerViewVehicleBtn" class="secondary">View vehicle</button>
+            <button id="buyerViewHistoryBtn" class="secondary">View vehicle records</button>
+            <button id="buyerViewOwnershipHistoryBtn" class="secondary">View ownership history</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Respond to transfer request</h3>
+          <label>Request ID
+            <input id="buyerRequestId" value="1" />
+          </label>
+          <label>Payment in ETH/test ETH
+            <input id="paymentEth" value="0" />
+          </label>
+          <label>Rejection reason
+            <input id="buyerRejectReason" value="Buyer decided not to proceed after review" />
+          </label>
+          <div class="button-row">
+            <button id="acceptTransferBtn">Accept transfer</button>
+            <button id="rejectTransferBtn" class="secondary danger">Buyer reject transfer</button>
+            <button id="buyerViewTransferBtn" class="secondary">View request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewerPage" class="page">
+      <div class="page-title">
+        <p class="eyebrow">Page 7</p>
+        <h2>Viewer / Read-only Checks</h2>
+        <p class="hint">Any connected wallet can call read-only functions without paying gas.</p>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>Vehicle lookup</h3>
+          <label>Token ID
+            <input id="viewTokenId" value="1" />
+          </label>
+          <div class="button-row">
+            <button id="viewVehicleBtn" class="secondary">View vehicle</button>
+            <button id="viewOwnerBtn" class="secondary">View current owner</button>
+            <button id="viewOwnershipHistoryBtn" class="secondary">View ownership history</button>
+            <button id="viewHistoryBtn" class="secondary">View vehicle records</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ownership verification</h3>
+          <label>Token ID
+            <input id="verifyTokenId" value="1" />
+          </label>
+          <label>Wallet address to check
+            <input id="verifyOwnerAddress" placeholder="0x address" />
+          </label>
+          <button id="verifyOwnerBtn" class="secondary">Verify owner</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="output-card">
+      <h2>Output</h2>
+      <pre id="output">Ready. Connect MetaMask to begin.</pre>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
